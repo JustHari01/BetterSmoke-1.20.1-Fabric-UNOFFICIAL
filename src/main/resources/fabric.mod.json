@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "bettersmoke_unofficial",
+  "version": "${version}",
+  "name": "Better Smoke (UNOFFICIAL)",
+  "description": "Unofficial Fabric backport of Better Smoke's configurable campfire smoke overhaul to Minecraft 1.20.1.",
+  "authors": ["JustHari01"],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/better-smoke",
+    "sources": "https://github.com/JustHari01/BetterSmoke-1.20.1-Fabric-UNOFFICIAL",
+    "issues": "https://github.com/JustHari01/BetterSmoke-1.20.1-Fabric-UNOFFICIAL/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/bettersmoke/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "main": ["net.marlilo.bettersmoke.Bettersmoke"],
+    "client": ["net.marlilo.bettersmoke.client.BettersmokeClient"],
+    "modmenu": ["net.marlilo.bettersmoke.client.BettersmokeModMenuIntegration"],
+    "fabric-datagen": ["net.marlilo.bettersmoke.client.BettersmokeDataGenerator"]
+  },
+  "mixins": [
+    "bettersmoke.mixins.json",
+    {"config": "bettersmoke.client.mixins.json", "environment": "client"}
+  ],
+  "depends": {
+    "fabricloader": ">=0.14.21",
+    "minecraft": "1.20.1",
+    "fabric-api": "*"
+  },
+  "suggests": {"modmenu": "*"}
+}
