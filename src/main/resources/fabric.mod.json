@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "id": "bettersmoke_unofficial",
   "version": "${version}",
-  "name": "Better Smoke (UNOFFICIAL)",
+  "name": "Ember Drift: Better Smoke (UNOFFICIAL)",
   "description": "Unofficial Fabric backport of Better Smoke's configurable campfire smoke overhaul to Minecraft 1.20.1.",
   "authors": ["JustHari01"],
   "contact": {
-    "homepage": "https://modrinth.com/mod/better-smoke",
+    "homepage": "https://github.com/JustHari01/BetterSmoke-1.20.1-Fabric-UNOFFICIAL",
     "sources": "https://github.com/JustHari01/BetterSmoke-1.20.1-Fabric-UNOFFICIAL",
     "issues": "https://github.com/JustHari01/BetterSmoke-1.20.1-Fabric-UNOFFICIAL/issues"
   },

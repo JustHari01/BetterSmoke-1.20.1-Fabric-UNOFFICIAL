@@ -33,73 +33,45 @@ extends Screen {
         this.parent = parent;
     }
 
+    private int page;
+
+    @Override
     protected void init() {
-        int centreX = this.width / 2;
-        int y = 40;
-        int sliderW = 200;
-        int resetW = 40;
-        int gap = 4;
-        int h = 20;
-        int rowGap = 26;
-        int rowX = centreX - (sliderW + gap + resetW) / 2;
-        this.addDrawableChild(ButtonWidget.builder((Text)Text.literal((String)("Enabled: " + (this.cfg.enabled ? "ON" : "OFF"))), btn -> {
-            this.cfg.enabled = !this.cfg.enabled;
-            btn.setMessage((Text)Text.literal((String)("Enabled: " + (this.cfg.enabled ? "ON" : "OFF"))));
-        }).dimensions(rowX, y, sliderW + gap + resetW, h).build());
-        this.addDrawableChild(new WindDirectionSlider(rowX, y += rowGap, sliderW, h, this.cfg.windDirection, v -> {
-            this.cfg.windDirection = v.floatValue();
-        }));
-        this.addDrawableChild(ButtonWidget.builder((Text)Text.literal((String)"Reset"), btn -> {
-            this.cfg.windDirection = -999.0f;
-            this.clearAndInit();
-        }).dimensions(rowX + sliderW + gap, y, resetW, h).build());
-        y += rowGap;
-        y = this.addSliderRow(rowX, y, sliderW, resetW, gap, h, "Particle Lifetime", this.cfg.particleLifetimeMultiplier, 0.5f, 2.0f, 1.0f, v -> {
-            this.cfg.particleLifetimeMultiplier = v.floatValue();
-        });
-        this.addDrawableChild(ButtonWidget.builder((Text)Text.literal((String)("Advanced " + (advancedExpanded ? "\u25b2" : "\u25bc"))), btn -> {
-            advancedExpanded = !advancedExpanded;
-            this.clearAndInit();
-        }).dimensions(rowX, y, sliderW + gap + resetW, h).build());
-        y += rowGap;
-        if (advancedExpanded) {
-            y = this.addSliderRow(rowX, y, sliderW, resetW, gap, h, "Wind Strength", this.cfg.windStrength, 0.0f, 3.0f, 1.0f, v -> {
-                this.cfg.windStrength = v.floatValue();
-            });
-            y = this.addSliderRow(rowX, y, sliderW, resetW, gap, h, "Gust Strength", this.cfg.gustStrength, 0.0f, 3.0f, 1.0f, v -> {
-                this.cfg.gustStrength = v.floatValue();
-            });
-            y = this.addSliderRow(rowX, y, sliderW, resetW, gap, h, "Turbulence Strength", this.cfg.turbulenceStrength, 0.0f, 3.0f, 1.0f, v -> {
-                this.cfg.turbulenceStrength = v.floatValue();
-            });
-            y = this.addSliderRow(rowX, y, sliderW, resetW, gap, h, "Rise Speed", this.cfg.riseSpeed, 0.2f, 3.0f, 1.0f, v -> {
-                this.cfg.riseSpeed = v.floatValue();
-            });
-            y = this.addSliderRow(rowX, y, sliderW, resetW, gap, h, "Rain Wind Multiplier", this.cfg.rainWindMultiplier, 1.0f, 4.0f, 1.6f, v -> {
-                this.cfg.rainWindMultiplier = v.floatValue();
-            });
-            y = this.addSliderRow(rowX, y, sliderW, resetW, gap, h, "Thunder Wind Multiplier", this.cfg.thunderWindMultiplier, 1.0f, 5.0f, 2.2f, v -> {
-                this.cfg.thunderWindMultiplier = v.floatValue();
-            });
-            y = this.addSliderRow(rowX, y, sliderW, resetW, gap, h, "Cluster Scale", this.cfg.clusterScaleMultiplier, 0.5f, 2.0f, 1.0f, v -> {
-                this.cfg.clusterScaleMultiplier = v.floatValue();
-            });
-            y = this.addSliderRow(rowX, y, sliderW, resetW, gap, h, "Smoke Spread", this.cfg.smokeSpread, 0.2f, 3.0f, 1.0f, v -> {
-                this.cfg.smokeSpread = v.floatValue();
-            });
-            y = this.addSliderRow(rowX, y, sliderW, resetW, gap, h, "Soul Campfire Tint", this.cfg.soulCampfireTint, 0.0f, 1.0f, 1.0f, v -> {
-                this.cfg.soulCampfireTint = v.floatValue();
-            });
+        int x=(width-244)/2, y=34;
+        if (page==0) {
+            addDrawableChild(ButtonWidget.builder(Text.literal("Enabled: " + (cfg.enabled?"ON":"OFF")), b -> {
+                cfg.enabled=!cfg.enabled; b.setMessage(Text.literal("Enabled: " + (cfg.enabled?"ON":"OFF")));
+            }).dimensions(x,y,244,20).build());
+            y+=25;
+            addDrawableChild(new WindDirectionSlider(x,y,200,20,cfg.windDirection,v -> cfg.windDirection=v));
+            addDrawableChild(ButtonWidget.builder(Text.literal("Reset"), b -> {cfg.windDirection=-999;clearAndInit();}).dimensions(x+204,y,40,20).build());
+            y=addSliderRow(x,y+25,200,40,4,20,"Particle Lifetime",cfg.particleLifetimeMultiplier,.5f,2,1,v -> cfg.particleLifetimeMultiplier=v);
+        } else if (page==1) {
+            y=addSliderRow(x,y,200,40,4,20,"Wind Strength",cfg.windStrength,0,3,1,v -> cfg.windStrength=v);
+            y=addSliderRow(x,y,200,40,4,20,"Gust Strength",cfg.gustStrength,0,3,1,v -> cfg.gustStrength=v);
+            y=addSliderRow(x,y,200,40,4,20,"Turbulence",cfg.turbulenceStrength,0,3,1,v -> cfg.turbulenceStrength=v);
+            y=addSliderRow(x,y,200,40,4,20,"Rain Multiplier",cfg.rainWindMultiplier,1,4,1.6f,v -> cfg.rainWindMultiplier=v);
+            addSliderRow(x,y,200,40,4,20,"Thunder Multiplier",cfg.thunderWindMultiplier,1,5,2.2f,v -> cfg.thunderWindMultiplier=v);
+        } else {
+            y=addSliderRow(x,y,200,40,4,20,"Rise Speed",cfg.riseSpeed,.2f,3,1,v -> cfg.riseSpeed=v);
+            y=addSliderRow(x,y,200,40,4,20,"Cluster Scale",cfg.clusterScaleMultiplier,.5f,2,1,v -> cfg.clusterScaleMultiplier=v);
+            y=addSliderRow(x,y,200,40,4,20,"Smoke Spread",cfg.smokeSpread,.2f,3,1,v -> cfg.smokeSpread=v);
+            addSliderRow(x,y,200,40,4,20,"Soul Campfire Tint",cfg.soulCampfireTint,0,1,1,v -> cfg.soulCampfireTint=v);
         }
-        int btnW = 96;
-        int btnGap = 8;
-        int totalW = btnW * 2 + btnGap;
-        int leftX = centreX - totalW / 2;
-        this.addDrawableChild(ButtonWidget.builder((Text)Text.literal((String)"Reset All"), btn -> {
-            this.cfg.resetToDefaults();
-            this.clearAndInit();
-        }).dimensions(leftX, y += 10, btnW, h).build());
-        this.addDrawableChild(ButtonWidget.builder((Text)Text.literal((String)"Done"), btn -> this.close()).dimensions(leftX + btnW + btnGap, y, btnW, h).build());
+        int nav=Math.max(170,Math.min(192,height-48));
+        addDrawableChild(ButtonWidget.builder(Text.literal("Previous"), b -> {page=(page+2)%3;clearAndInit();}).dimensions(x,nav,120,20).build());
+        addDrawableChild(ButtonWidget.builder(Text.literal("Next"), b -> {page=(page+1)%3;clearAndInit();}).dimensions(x+124,nav,120,20).build());
+        addDrawableChild(ButtonWidget.builder(Text.literal("Reset All"), b -> {cfg.resetToDefaults();clearAndInit();}).dimensions(x,nav+24,120,20).build());
+        addDrawableChild(ButtonWidget.builder(Text.literal("Done"), b -> close()).dimensions(x+124,nav+24,120,20).build());
+    }
+
+    @Override
+    public void render(net.minecraft.client.gui.DrawContext context, int mouseX, int mouseY, float delta) {
+        renderBackground(context);
+        String section=switch(page) {case 1 -> "Wind and weather"; case 2 -> "Plume details"; default -> "General";};
+        context.drawCenteredTextWithShadow(textRenderer,Text.literal("Ember Drift / " + section),width/2,13,0xffe4b6);
+        if (cfg.isReadOnly()) context.drawCenteredTextWithShadow(textRenderer,Text.literal("Config read-only: changes are session only"),width/2,Math.min(height-10,218),0xffaa55);
+        super.render(context,mouseX,mouseY,delta);
     }
 
     private int addSliderRow(int x, int y, int sliderW, int resetW, int gap, int h, String label, float current, float min, float max, float defaultVal, Consumer<Float> setter) {
