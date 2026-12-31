@@ -18,4 +18,3 @@ The settings screen groups controls into General, Wind and weather, and Plume de
 
 An isolated Fabric client probe verified mixin application, configuration round trips, bounds and protection of unsupported or externally changed files. Smoke appearance, GUI layout and performance still require a visual in-game check.
 
-AI tools assisted with reverse-engineering the released 1.21.1 binary, adapting the source to Minecraft 1.20.1, and preparing this documentation.
